@@ -16,6 +16,13 @@ class Config:
     # Railway/Render às vezes entregam "postgres://" — SQLAlchemy exige "postgresql://"
     SQLALCHEMY_DATABASE_URI = _db_url.replace("postgres://", "postgresql://", 1)
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+    "pool_pre_ping": True,
+    "pool_recycle": 300,
+    "pool_size": 5,
+    "max_overflow": 5,
+    "pool_timeout": 30,
+    }
 
     # ── Cloudinary (armazenamento de arquivos permanente) ──────
     # Cadastre-se em cloudinary.com e copie as credenciais do dashboard
