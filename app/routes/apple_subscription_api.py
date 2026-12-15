@@ -143,7 +143,11 @@ def _existing_owned(original_id, identity):
 
 
 def _server_error(exc):
-    current_app.logger.warning("Apple subscription verification failed: %s", type(exc).__name__)
+    current_app.logger.warning(
+    "Apple subscription verification failed: %s - %s",
+    type(exc).__name__,
+    str(exc) if isinstance(exc, AppleStoreConfigError) else "details omitted",
+)
     if isinstance(exc, AppleStoreConfigError):
         return jsonify({"ok": False, "error": "apple_server_config"}), 503
     if isinstance(exc, PermissionError):
